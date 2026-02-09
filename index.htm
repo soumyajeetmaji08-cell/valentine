@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ❤️</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            z-index: 10;
+            max-width: 400px;
+            width: 85%;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sticker { width: 160px; margin-bottom: 10px; border-radius: 15px; }
+        h1 { color: #d63384; font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #ff4d6d; font-size: 1.1rem; line-height: 1.5; }
+        .buttons { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        #noBtn { background-color: #adb5bd; color: white; position: relative; }
+        .hidden { display: none; }
+        .heart { position: absolute; top: -10%; color: #ff4d6d; pointer-events: none; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="gehra_hua.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="ask-section">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmdueGZ3bmZqZzRyeHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" class="sticker" alt="Asking Sticker">
+            <h1>Will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="hidden">
+            <img src="https://media.giphy.com/media/UukQWzL8iF1J33xJ8N/giphy.gif" class="sticker" alt="Happy Sticker">
+            <h1>YAY! 🥰</h1>
+            <p>I knew you'd say yes!<br>Looking forward to the 14th! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        
+        function unlockAudio() {
+            music.play().catch(() => console.log("Music waiting for interaction..."));
+            document.body.removeEventListener('click', unlockAudio);
+            document.body.removeEventListener('touchstart', unlockAudio);
+        }
+        document.body.addEventListener('click', unlockAudio, {once:true});
+        document.body.addEventListener('touchstart', unlockAudio, {once:true});
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth * 0.7);
+            const y = Math.random() * (window.innerHeight * 0.7);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            music.play().catch(() => {}); 
+            document.getElementById('ask-section').classList.add('hidden');
+            document.getElementById('celebration').classList.remove('hidden');
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            const duration = Math.random() * 3000 + 2000;
+            heart.animate([
+                { transform: 'translateY(0vh) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], { duration: duration, easing: 'linear' });
+            setTimeout(() => heart.remove(), duration);
+        }
+    </script>
+</body>
+</html>
